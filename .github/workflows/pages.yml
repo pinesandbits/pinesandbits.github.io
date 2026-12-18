@@ -5,10 +5,10 @@ name: Pages
 #
 # One-time setup:
 #  - Settings > Pages > Source: GitHub Actions.
-#  - Secret CHIPLOOPER_DEPLOY_KEY: the private half of a read-only deploy key; add the public half to
-#    pinesandbits/chiplooper (Settings > Deploy keys, leave "Allow write access" off).
-#  - In pinesandbits/chiplooper, the secret SITE_DISPATCH_TOKEN (see its notify-site.yml) makes it send
-#    chiplooper-site-changed here whenever the website changes.
+#  - A GitHub App installed on this repo and on pinesandbits/chiplooper, with the repository permission
+#    Contents: Read and write. Store its ID as the variable SITE_APP_ID and a private key as the secret
+#    SITE_APP_PRIVATE_KEY, here and in pinesandbits/chiplooper (its notify-site.yml sends
+#    chiplooper-site-changed here whenever the website changes).
 on:
   push:
     branches: [main]
@@ -36,11 +36,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # A short-lived token from the GitHub App, good for reading the private chiplooper repo only
+      - id: app
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.SITE_APP_ID }}
+          private-key: ${{ secrets.SITE_APP_PRIVATE_KEY }}
+          owner: pinesandbits
+          repositories: chiplooper
+          permission-contents: read
+
       # Only what website/build.mjs reads: the site, the synth engine the demo plays, and the font packages
       - uses: actions/checkout@v4
         with:
           repository: pinesandbits/chiplooper
-          ssh-key: ${{ secrets.CHIPLOOPER_DEPLOY_KEY }}
+          token: ${{ steps.app.outputs.token }}
           path: chiplooper
           sparse-checkout-cone-mode: false
           sparse-checkout: |

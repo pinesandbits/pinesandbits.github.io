@@ -5,26 +5,30 @@
   --mint: #3be08f;
   --soft: #8fd9b8;
   --wrap: 1120px;
+  /* The side space that centres a --wrap wide column; the hero uses it to line up with the rest of the page */
+  --gutter: max(20px, calc((100vw - var(--wrap)) / 2));
 }
 
 * { box-sizing: border-box; }
 
 body {
-  margin: 0; min-height: 100vh; color: var(--ink);
+  margin: 0; min-height: 100vh; color: var(--ink); background: var(--deep);
   font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background: linear-gradient(165deg, #0b3b3a 0%, var(--mid) 45%, var(--deep) 100%) no-repeat, var(--deep);
 }
 
-.top, .hero, .apps, footer { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+/* Header and hero share one band whose gradient ends in the colour of the scene's floor, so the art runs into
+   the page below with no seam, whatever the screen width */
+.band { background: linear-gradient(165deg, #0b3b3a 0%, var(--mid) 55%, var(--deep) 100%); }
 
-.top { padding: 18px 0; }
+.top { padding: 18px var(--gutter); }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
 .brand img { display: block; }
 .brand span { font-weight: 800; letter-spacing: 0.12em; font-size: 15px; }
 
 .eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
 
-.hero { display: grid; gap: 8px; align-items: center; }
+.hero { display: grid; gap: 8px; }
+.hero-text { padding: 24px 24px 0 var(--gutter); }
 h1 { margin: 0 0 16px; font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
 .lead { margin: 0 0 28px; max-width: 34em; font-size: clamp(1rem, 2.4vw, 1.2rem); color: #cdeee0; }
 
@@ -35,10 +39,10 @@ h1 { margin: 0 0 16px; font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.05;
 }
 .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(59, 224, 143, 0.4); }
 
-.hero-art { display: block; width: 100%; height: auto; margin-top: 8px; }
+.hero-art { display: block; width: 100%; height: auto; }
 
-/* The scene's floor is the colour of the section below, so on a phone the art runs into it */
-.apps { padding: 36px 0 56px; }
+.rest { padding: 0 var(--gutter); }
+.apps { padding: 36px 0 40px; }
 .app {
   display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 14px;
   border: 1px solid rgba(143, 217, 184, 0.28); background: rgba(255, 255, 255, 0.06); color: var(--ink); text-decoration: none;
@@ -53,20 +57,14 @@ h1 { margin: 0 0 16px; font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.05;
 
 footer { padding: 0 0 32px; font-size: 13px; color: var(--soft); }
 
-/* Phone: the art sits under the text and runs edge to edge into the apps section */
-@media (max-width: 859px) {
-  .hero { width: 100%; }
-  .hero-text { width: min(100% - 40px, var(--wrap)); margin-inline: auto; padding-top: 24px; }
-  .hero-art { margin-top: 12px; }
-  .apps { margin-top: 0; }
-}
-
-/* Desktop: text on the left, the scene on the right fading into the page on its left edge */
+/* Desktop: text on the left, in line with the page; the scene fills the right half, flush with the screen edge,
+   sitting on the bottom of the band and fading into the page on its left side */
 @media (min-width: 860px) {
-  .top { padding: 28px 0; }
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; min-height: 560px; }
+  .top { padding-block: 28px; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 0; min-height: 560px; }
+  .hero-text { align-self: center; padding-top: 0; }
   .hero-art {
-    margin: 0; border-radius: 0 0 0 0;
+    align-self: end;
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%);
     mask-image: linear-gradient(to right, transparent 0, #000 22%);
   }

@@ -16,9 +16,10 @@ body {
   font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Header and hero share one band whose gradient ends in the colour of the scene's floor, so the art runs into
-   the page below with no seam, whatever the screen width */
-.band { background: linear-gradient(165deg, #0b3b3a 0%, var(--mid) 55%, var(--deep) 100%); }
+/* Header and hero share one band. Its gradient runs top to bottom and is already the colour of the scene's floor
+   (--deep) for the last fifth, so the floor, the faded left edge of the art and the page below are all one colour
+   along the bottom, whatever the screen width. A diagonal gradient would leave the bottom-left lighter. */
+.band { background: linear-gradient(180deg, #0b3b3a 0%, var(--mid) 50%, var(--deep) 80%, var(--deep) 100%); }
 
 .top { padding: 18px var(--gutter); }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }

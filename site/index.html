@@ -4,18 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pines and Bits</title>
-  <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1e1d24; color: #f4f3ef;
-           font: 16px/1.5 system-ui, sans-serif; text-align: center; }
-    h1 { margin: 0 0 8px; letter-spacing: .08em; }
-    a { color: #7fe3c1; }
-  </style>
+  <meta name="description" content="Pines and Bits makes small, private apps with care. Home of Chip Looper, a pocket 8-bit synth and song looper for Android.">
+  <meta name="theme-color" content="#0b3b3a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="top">
+    <a class="brand" href="./" aria-label="Pines and Bits, home">
+      <img src="logo.svg" alt="" width="38" height="32">
+      <span>PINES &amp; BITS</span>
+    </a>
+  </header>
+
   <main>
-    <h1>Pines and Bits</h1>
-    <p>Small apps, made with care.</p>
-    <p><a href="chiplooper/">Chip Looper</a> &middot; <a href="chiplooper/privacy/">Privacy policy</a></p>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Pines &amp; Bits</p>
+        <h1>Where nature meets pixels</h1>
+        <p class="lead">Small, private apps, made with care. No accounts, no ads, no internet needed.</p>
+        <a class="cta" href="chiplooper/">Try Chip Looper</a>
+      </div>
+      <img class="hero-art" src="scene.svg" alt="A pine tree dissolving into pixels over low hills" width="720" height="560">
+    </section>
+
+    <section class="apps" aria-labelledby="apps-title">
+      <h2 id="apps-title" class="eyebrow">Apps</h2>
+      <a class="app" href="chiplooper/">
+        <img src="chiplooper/favicon.svg" alt="" width="48" height="48">
+        <span>
+          <strong>Chip Looper</strong>
+          <small>A pocket 8-bit synth and song looper for Android.</small>
+        </span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
   </main>
+
+  <footer>&copy; Pines and Bits</footer>
 </body>
 </html>

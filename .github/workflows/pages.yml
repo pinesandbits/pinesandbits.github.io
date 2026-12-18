@@ -1,0 +1,78 @@
+name: Pages
+
+# Publishes the org site: site/ (the landing page and /.well-known/assetlinks.json) at the root, and the Chip Looper
+# website, built from the private pinesandbits/chiplooper repo, under /chiplooper/.
+#
+# One-time setup:
+#  - Settings > Pages > Source: GitHub Actions.
+#  - Secret CHIPLOOPER_DEPLOY_KEY: the private half of a read-only deploy key; add the public half to
+#    pinesandbits/chiplooper (Settings > Deploy keys, leave "Allow write access" off).
+#  - In pinesandbits/chiplooper, the secret SITE_DISPATCH_TOKEN (see its notify-site.yml) makes it send
+#    chiplooper-site-changed here whenever the website changes.
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [chiplooper-site-changed]
+  schedule:
+    - cron: '17 4 * * 1' # weekly, in case a ping was missed
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Only what website/build.mjs reads: the site, the synth engine the demo plays, and the font packages
+      - uses: actions/checkout@v4
+        with:
+          repository: pinesandbits/chiplooper
+          ssh-key: ${{ secrets.CHIPLOOPER_DEPLOY_KEY }}
+          path: chiplooper
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /website/
+            /mobile/package.json
+            /mobile/package-lock.json
+            /mobile/src/audio/
+            /mobile/src/model/
+            /mobile/src/data/
+            /mobile/src/store/
+            /mobile/src/ui/scope.js
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: chiplooper/mobile/package-lock.json
+
+      - run: npm ci --ignore-scripts
+        working-directory: chiplooper/mobile
+      - run: node chiplooper/website/build.mjs
+
+      - name: Assemble the site
+        run: |
+          mkdir -p dist/chiplooper
+          cp -R site/. dist/
+          cp -R chiplooper/website/dist/. dist/chiplooper/
+
+      - uses: actions/configure-pages@v5
+      # v3 keeps dot-folders, which /.well-known/ needs. Later versions leave them out.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

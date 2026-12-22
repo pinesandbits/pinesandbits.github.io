@@ -1,0 +1,13 @@
+{
+  "name": "pinesandbits.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "art": "node tools/gen-art.mjs site"
+  },
+  "devDependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "opentype.js": "^2.0.2"
+  }
+}

@@ -4,9 +4,19 @@
   --ink: #eafff5;
   --mint: #3be08f;
   --soft: #8fd9b8;
+  --brand-font: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --wrap: 70rem;
   /* The side space that centres a --wrap wide column; the hero uses it to line up with the rest of the page */
   --gutter: max(1.25rem, calc((100vw - var(--wrap)) / 2));
+}
+
+/* Montserrat Bold, the brand typeface: for the name in the header and the hero title. Self-hosted (see fonts/LICENSE.txt). */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/montserrat-700.woff2) format('woff2');
 }
 
 * { box-sizing: border-box; }
@@ -17,31 +27,24 @@ body {
   font: 100%/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Header and hero share one band. Its gradient runs top to bottom and is already the colour of the scene's floor
-   (--deep) for the last fifth, so the floor and the page below are one colour along the bottom, whatever the screen
-   width. A diagonal gradient would leave the bottom-left lighter. */
-.band { background: linear-gradient(180deg, #0b3b3a 0%, var(--mid) 50%, var(--deep) 80%, var(--deep) 100%); }
+/* Header and hero share one band, which fades into the colour of the page (--deep) by its bottom edge */
+.band { background: linear-gradient(180deg, #0b3b3a 0%, var(--deep) 100%); }
 
 .top { padding: 1.125rem var(--gutter); }
-.brand { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--ink); text-decoration: none; }
-.brand img { display: block; }
-.brand span { font-weight: 800; letter-spacing: 0.12em; font-size: 0.9375rem; }
+.brand { color: var(--ink); text-decoration: none; font-family: var(--brand-font); font-weight: 700; letter-spacing: 0.12em; font-size: 0.9375rem; }
 
 .eyebrow { margin: 0 0 0.875rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
 
-.hero { display: grid; gap: 0.5rem; }
-.hero-text { padding: 1.5rem 1.5rem 0 var(--gutter); }
-h1 { margin: 0 0 1rem; font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
+.hero { padding: 1.5rem var(--gutter) 2.5rem; }
+h1 { margin: 0 0 1rem; font-family: var(--brand-font); font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.01em; }
 .lead { margin: 0; max-width: 34em; font-size: clamp(1rem, 2.4vw, 1.2rem); color: #cdeee0; }
 
-/* Narrow screens: the text, then the scene below it, cropped to the tree */
-.hero-art { display: block; width: 100%; height: clamp(260px, 62vw, 420px); object-fit: cover; object-position: 66% 100%; }
-
-/* Takes the space left under the band, so the footer can sit at the bottom of the screen on a short page */
-.rest { flex: 1; display: flex; flex-direction: column; padding: 0 var(--gutter); }
-.apps { padding: 1.25rem 0 1.5rem; }
+/* The apps: one column on the left, in line with the hero text, to contrast with the scene on the right. The block takes a
+   share of the height left over on the page and keeps its content centred vertically in it, between the hero and the scene
+   (the scene takes the other, larger, share: see .ground) */
+.apps { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; padding: 1.5rem var(--gutter); }
 .app {
-  display: flex; align-items: center; gap: 1rem; padding: 1rem 1.125rem; border-radius: 14px;
+  display: flex; align-items: center; gap: 1rem; max-width: 32.5rem; padding: 1rem 1.125rem; border-radius: 14px;
   border: 1px solid rgba(143, 217, 184, 0.28); background: rgba(255, 255, 255, 0.06); color: var(--ink); text-decoration: none;
   transition: background 0.12s, border-color 0.12s;
 }
@@ -55,25 +58,22 @@ h1 { margin: 0 0 1rem; font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.05;
 /* A visible outline for keyboard users */
 a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 
-footer { margin-top: auto; padding: 0 0 1rem; text-align: center; font-size: 0.8125rem; color: var(--soft); }
+/* The ground: the scene at the very bottom of the page, touching its end (it is pushed down by margin-top: auto on a short
+   page). It sits on the page colour (--deep), which is also the colour of the scene's floor, so they are one. */
+.ground { position: relative; margin-top: auto; }
+/* Narrow screens: cropped to the tree */
+.scene { display: block; width: 100%; height: clamp(260px, 62vw, 420px); object-fit: cover; object-position: 66% 100%; }
 
-/* Wide screens: the scene is the hero's background, across the right 80% and flush with the bottom of the band, fading
-   out on its left side. The hero is as tall as the scene's own proportions need (37.3vw), at least 560px; below that the
-   scene is cropped from the left so the tree stays in view. The text sits over its left, centred vertically with it. */
+/* Wide screens: the ground is at least 20rem and takes two thirds of the height left over (the apps take the other third),
+   and the scene fills it from the bottom on the right, keeping its proportions, so the page fits the window instead of
+   scrolling. It is never bigger than its own size (560px tall, 1200px wide), and fades out on its left side */
 @media (min-width: 68.75em) { /* 1100px at the default text size; em, so it moves with the user's text size */
   .top { padding-block: 1.75rem; }
-  .hero { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: max(560px, 37.3vw); }
-  .hero-art {
-    position: absolute; right: 0; bottom: 0; width: 80%; height: 100%; object-position: 100% 100%;
+  .hero { padding-block: 2.5rem 3rem; }
+  .ground { flex: 2 0 20rem; }
+  .scene {
+    position: absolute; right: 0; bottom: 0; width: auto; height: min(100%, 560px); object-fit: initial;
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%);
     mask-image: linear-gradient(to right, transparent 0, #000 18%);
   }
-  .hero-text {
-    position: relative; z-index: 1; padding: 0 0 80px var(--gutter); /* the bottom padding lifts it 40px above the exact middle */
-    max-width: calc(var(--gutter) + min(34em, 44vw));
-    /* A dark halo, so the text stays readable if it overlaps the lighter hills of the scene */
-    text-shadow: 0 1px 3px rgba(5, 40, 36, 0.7), 0 0 22px rgba(5, 40, 36, 0.6);
-  }
-  .apps { padding-top: 1.5rem; }
-  .app { max-width: 32.5rem; }
 }

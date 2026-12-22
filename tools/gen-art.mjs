@@ -1,5 +1,5 @@
 // Generates the Pines and Bits logo mark (SVG, plus logo.png and avatar.png) and the hero scene as SVG. Run: node tools/gen-art.mjs site
-import { readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import opentype from 'opentype.js';
 import { join } from 'node:path';
 import { deflateSync } from 'node:zlib';
@@ -139,6 +139,11 @@ const fontFile = (weight) => {
   return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
 };
 const titleFont = fontFile(700);
+// The page's own copy of Montserrat Bold, for the name in the header and the hero title: self-hosted, so no font CDN is
+// called, and with its licence (SIL Open Font License), which asks to be kept with the font
+mkdirSync(join(out, 'fonts'), { recursive: true });
+copyFileSync(new URL('../node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2', import.meta.url), join(out, 'fonts', 'montserrat-700.woff2'));
+copyFileSync(new URL('../node_modules/@fontsource/montserrat/LICENSE', import.meta.url), join(out, 'fonts', 'LICENSE.txt'));
 
 // A centred line of text at (cx, baseline), as an opentype.js Path (letterSpacing in em; the trailing gap is not counted)
 function line(font, text, { cx, y, size, spacing }) {

@@ -20,40 +20,36 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Pines and Bits: a pixelated pine tree dissolving into pixels">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/montserrat-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="band">
     <header class="top">
-      <a class="brand" href="./" aria-label="Pines and Bits, home">
-        <img src="logo.svg" alt="" width="38" height="32">
-        <span>PINES &amp; BITS</span>
-      </a>
+      <a class="brand" href="./" aria-label="Pines and Bits, home">PINES &amp; BITS</a>
     </header>
 
     <main class="hero">
-      <div class="hero-text">
-        <h1>Evergreen apps</h1>
-        <p class="lead">Small apps, made with care. Privacy comes first in everything we build.</p>
-      </div>
-      <img class="hero-art" src="scene.svg" alt="" width="1200" height="560">
+      <h1>Evergreen apps</h1>
+      <p class="lead">Small apps, made with care. Privacy comes first in everything we build.</p>
     </main>
   </div>
 
-  <div class="rest">
-    <section class="apps" aria-labelledby="apps-title">
-      <h2 id="apps-title" class="eyebrow">Apps</h2>
-      <a class="app" href="chiplooper/">
-        <img src="chiplooper/favicon.svg" alt="" width="48" height="48">
-        <span>
-          <strong>Chip Looper</strong>
-          <small>A pocket 8-bit synth and song looper for Android.</small>
-        </span>
-        <span class="arrow" aria-hidden="true">&rarr;</span>
-      </a>
-    </section>
+  <section class="apps" aria-labelledby="apps-title">
+    <h2 id="apps-title" class="eyebrow">Apps</h2>
+    <a class="app" href="chiplooper/">
+      <img src="chiplooper/favicon.svg" alt="" width="48" height="48">
+      <span>
+        <strong>Chip Looper</strong>
+        <small>A pocket 8-bit synth and song looper for Android.</small>
+      </span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </section>
 
-    <footer>&copy; Pines and Bits</footer>
+  <!-- The scene is the ground at the very bottom of the page -->
+  <div class="ground">
+    <img class="scene" src="scene.svg" alt="" width="1200" height="560">
   </div>
 </body>
 </html>

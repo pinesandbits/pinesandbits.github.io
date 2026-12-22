@@ -1,4 +1,4 @@
-// Serves the org site on http://localhost:8080 (PORT overrides). Run: node serve.mjs
+// Serves the org site on http://localhost:8080 (PORT overrides). Run: npm start
 // site/ is read on every request, so edit and refresh. The Chip Looper site is mounted under /chiplooper/ from a
 // local chiplooper checkout (CHIPLOOPER_DIR, default ../chiplooper), built first when it is there, like the Pages
 // workflow does. Plain node:http, no dependencies. A directory URL serves its index.html, like GitHub Pages does.

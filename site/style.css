@@ -4,71 +4,76 @@
   --ink: #eafff5;
   --mint: #3be08f;
   --soft: #8fd9b8;
-  --wrap: 1120px;
+  --wrap: 70rem;
   /* The side space that centres a --wrap wide column; the hero uses it to line up with the rest of the page */
-  --gutter: max(20px, calc((100vw - var(--wrap)) / 2));
+  --gutter: max(1.25rem, calc((100vw - var(--wrap)) / 2));
 }
 
 * { box-sizing: border-box; }
 
 body {
-  margin: 0; min-height: 100vh; color: var(--ink); background: var(--deep);
-  font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+  color: var(--ink); background: var(--deep);
+  font: 100%/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Header and hero share one band. Its gradient runs top to bottom and is already the colour of the scene's floor
-   (--deep) for the last fifth, so the floor, the faded left edge of the art and the page below are all one colour
-   along the bottom, whatever the screen width. A diagonal gradient would leave the bottom-left lighter. */
+   (--deep) for the last fifth, so the floor and the page below are one colour along the bottom, whatever the screen
+   width. A diagonal gradient would leave the bottom-left lighter. */
 .band { background: linear-gradient(180deg, #0b3b3a 0%, var(--mid) 50%, var(--deep) 80%, var(--deep) 100%); }
 
-.top { padding: 18px var(--gutter); }
-.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.top { padding: 1.125rem var(--gutter); }
+.brand { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--ink); text-decoration: none; }
 .brand img { display: block; }
-.brand span { font-weight: 800; letter-spacing: 0.12em; font-size: 15px; }
+.brand span { font-weight: 800; letter-spacing: 0.12em; font-size: 0.9375rem; }
 
-.eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
+.eyebrow { margin: 0 0 0.875rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
 
-.hero { display: grid; gap: 8px; }
-.hero-text { padding: 24px 24px 0 var(--gutter); }
-h1 { margin: 0 0 16px; font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
-.lead { margin: 0 0 28px; max-width: 34em; font-size: clamp(1rem, 2.4vw, 1.2rem); color: #cdeee0; }
+.hero { display: grid; gap: 0.5rem; }
+.hero-text { padding: 1.5rem 1.5rem 0 var(--gutter); }
+h1 { margin: 0 0 1rem; font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.01em; }
+.lead { margin: 0; max-width: 34em; font-size: clamp(1rem, 2.4vw, 1.2rem); color: #cdeee0; }
 
-.cta {
-  display: inline-block; padding: 14px 26px; border-radius: 999px; background: var(--mint); color: #06322c;
-  font-weight: 800; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
-  box-shadow: 0 6px 24px rgba(59, 224, 143, 0.28); transition: transform 0.12s, box-shadow 0.12s;
-}
-.cta:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(59, 224, 143, 0.4); }
+/* Narrow screens: the text, then the scene below it, cropped to the tree */
+.hero-art { display: block; width: 100%; height: clamp(260px, 62vw, 420px); object-fit: cover; object-position: 66% 100%; }
 
-.hero-art { display: block; width: 100%; height: auto; }
-
-.rest { padding: 0 var(--gutter); }
-.apps { padding: 36px 0 40px; }
+/* Takes the space left under the band, so the footer can sit at the bottom of the screen on a short page */
+.rest { flex: 1; display: flex; flex-direction: column; padding: 0 var(--gutter); }
+.apps { padding: 1.25rem 0 1.5rem; }
 .app {
-  display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 14px;
+  display: flex; align-items: center; gap: 1rem; padding: 1rem 1.125rem; border-radius: 14px;
   border: 1px solid rgba(143, 217, 184, 0.28); background: rgba(255, 255, 255, 0.06); color: var(--ink); text-decoration: none;
   transition: background 0.12s, border-color 0.12s;
 }
 .app:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(143, 217, 184, 0.55); }
 .app img { border-radius: 10px; flex: none; }
 .app span:nth-child(2) { flex: 1; min-width: 0; }
-.app strong { display: block; font-size: 18px; }
-.app small { display: block; font-size: 14px; color: #bfe6d5; line-height: 1.4; }
-.arrow { font-size: 22px; color: var(--mint); }
+.app strong { display: block; font-size: 1.125rem; }
+.app small { display: block; font-size: 0.875rem; color: #bfe6d5; line-height: 1.4; }
+.arrow { font-size: 1.375rem; color: var(--mint); }
 
-footer { padding: 0 0 32px; font-size: 13px; color: var(--soft); }
+/* A visible outline for keyboard users */
+a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 
-/* Desktop: text on the left, in line with the page; the scene fills the right half, flush with the screen edge,
-   sitting on the bottom of the band and fading into the page on its left side */
-@media (min-width: 860px) {
-  .top { padding-block: 28px; }
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 0; min-height: 560px; }
-  .hero-text { align-self: center; padding-top: 0; }
+footer { margin-top: auto; padding: 0 0 1rem; text-align: center; font-size: 0.8125rem; color: var(--soft); }
+
+/* Wide screens: the scene is the hero's background, across the right 80% and flush with the bottom of the band, fading
+   out on its left side. The hero is as tall as the scene's own proportions need (37.3vw), at least 560px; below that the
+   scene is cropped from the left so the tree stays in view. The text sits over its left, centred vertically with it. */
+@media (min-width: 68.75em) { /* 1100px at the default text size; em, so it moves with the user's text size */
+  .top { padding-block: 1.75rem; }
+  .hero { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: max(560px, 37.3vw); }
   .hero-art {
-    align-self: end;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%);
-    mask-image: linear-gradient(to right, transparent 0, #000 22%);
+    position: absolute; right: 0; bottom: 0; width: 80%; height: 100%; object-position: 100% 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%);
+    mask-image: linear-gradient(to right, transparent 0, #000 18%);
   }
-  .apps { padding-top: 48px; }
-  .app { max-width: 520px; }
+  .hero-text {
+    position: relative; z-index: 1; padding: 0 0 80px var(--gutter); /* the bottom padding lifts it 40px above the exact middle */
+    max-width: calc(var(--gutter) + min(34em, 44vw));
+    /* A dark halo, so the text stays readable if it overlaps the lighter hills of the scene */
+    text-shadow: 0 1px 3px rgba(5, 40, 36, 0.7), 0 0 22px rgba(5, 40, 36, 0.6);
+  }
+  .apps { padding-top: 1.5rem; }
+  .app { max-width: 32.5rem; }
 }
